@@ -1,6 +1,6 @@
 <div align="center">
 
-# Hey, I'm Uttara!
+# Uttara Sudeep
 
 ### **Software Systems Student @ PSG College of Technology**
 
