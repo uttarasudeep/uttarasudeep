@@ -1,6 +1,6 @@
 <div align="center">
 
-# Hey, I'm Uttara
+# Hey, I'm Uttara!
 
 ### **Software Systems Student @ PSG College of Technology**
 
