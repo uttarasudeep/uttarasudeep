@@ -1,0 +1,48 @@
+name: Update Language Stats
+
+on:
+  schedule:
+    # Weekly refresh every Sunday at 00:00 UTC
+    - cron: "0 0 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-langs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate language statistics SVG
+        id: generate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: uttarasudeep
+        run: |
+          if python scripts/generate_langs.py; then
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Language stats refresh failed; keeping previous assets/top-langs.svg."
+          fi
+
+      - name: Commit and push updated SVG
+        if: steps.generate.outputs.updated == 'true'
+        run: |
+          if git diff --quiet assets/top-langs.svg && [ -z "$(git status --porcelain assets/top-langs.svg)" ]; then
+            echo "No changes to assets/top-langs.svg."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/top-langs.svg
+          git commit -m "chore: refresh language statistics chart"
+          git push
