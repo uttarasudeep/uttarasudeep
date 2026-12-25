@@ -1,16 +1,16 @@
 <div align="center">
 
-## Hey, I'm Uttara
+# Hey, I'm Uttara
 
-**Software Systems Student @ PSG College of Technology**
+### **Software Systems Student @ PSG College of Technology**
 
-<sub>Interested in Software Development, Data Analytics and building things that solve real-world problems.</sub>
+Interested in Software Development, Data Analytics and building things that solve real-world problems.
 
 <br>
 
 <img src="assets/divider.svg" width="480" alt="" />
 
-### My Code Garden
+## My Code Garden
 
 <img src="assets/code-garden.svg" width="100%" alt="Pixel-art botanical garden under a starry twilight sky progressing from a watering can and tiny seedlings into burgundy and blush flowers and a cherry blossom tree" />
 
@@ -18,7 +18,7 @@
 
 <img src="assets/divider.svg" width="480" alt="" />
 
-### Most Used Languages
+## Most Used Languages
 
 <img src="assets/top-langs.svg" width="460" alt="Most Used Languages for uttarasudeep" />
 

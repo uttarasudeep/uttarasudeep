@@ -167,16 +167,16 @@ def render_donut_svg(segments: list[tuple[str, float, str]]) -> str:
     lang_count = len(segments)
     center_label = "language" if lang_count == 1 else "languages"
     center_elements = [
-        f'  <text x="{cx}" y="{cy - 2}" text-anchor="middle" fill="{TEXT_PRIMARY}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="18" font-weight="600">{lang_count}</text>',
-        f'  <text x="{cx}" y="{cy + 14}" text-anchor="middle" fill="{TEXT_MUTED}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="10" letter-spacing="0.4">{center_label}</text>',
+        f'  <text x="{cx}" y="{cy}" text-anchor="middle" fill="{TEXT_PRIMARY}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="24" font-weight="600">{lang_count}</text>',
+        f'  <text x="{cx}" y="{cy + 17}" text-anchor="middle" fill="{TEXT_MUTED}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="11.5" letter-spacing="0.4">{center_label}</text>',
     ]
 
     # Balanced legend positioned neatly beside the donut chart
-    legend_x = 196
-    pct_x = 428
-    row_height = 22
+    legend_x = 194
+    pct_x = 432
+    row_height = 25
     legend_block_h = (len(segments) - 1) * row_height
-    start_y = cy - (legend_block_h / 2) + 4.0
+    start_y = cy - (legend_block_h / 2) + 5.0
 
     legend_elements: list[str] = []
     for idx, (lang, pct, color) in enumerate(segments):
@@ -186,13 +186,13 @@ def render_donut_svg(segments: list[tuple[str, float, str]]) -> str:
         if len(safe_lang) > 20:
             safe_lang = html.escape(lang[:19] + "…")
         legend_elements.append(
-            f'  <circle cx="{legend_x}" cy="{y - 4:.1f}" r="4.5" fill="{color}"/>'
+            f'  <circle cx="{legend_x}" cy="{y - 5:.1f}" r="5" fill="{color}"/>'
         )
         legend_elements.append(
-            f'  <text x="{legend_x + 14}" y="{y:.1f}" fill="{TEXT_PRIMARY}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="13" font-weight="500">{safe_lang}</text>'
+            f'  <text x="{legend_x + 15}" y="{y:.1f}" fill="{TEXT_PRIMARY}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500">{safe_lang}</text>'
         )
         legend_elements.append(
-            f'  <text x="{pct_x}" y="{y:.1f}" text-anchor="end" fill="{TEXT_MUTED}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="12.5" font-variant-numeric="tabular-nums">{pct:.1f}%</text>'
+            f'  <text x="{pct_x}" y="{y:.1f}" text-anchor="end" fill="{TEXT_MUTED}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="14.5" font-variant-numeric="tabular-nums">{pct:.1f}%</text>'
         )
 
     lines = [
